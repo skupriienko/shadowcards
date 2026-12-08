@@ -1,10 +1,10 @@
-"""Mutation sensitivity tests for bwi-shadow-dialectic-cards."""
+"""Mutation sensitivity tests for shadowcards."""
 from __future__ import annotations
 
 import pytest
 
-from bwi_shadow_dialectic_cards.engine import draw_fluctuations, run_shadow_twin
-from bwi_shadow_dialectic_cards.license_guard import verify_license_token
+from shadowcards.engine import draw_fluctuations, run_shadow_twin
+from shadowcards.license_guard import verify_license_token
 
 
 def test_mutation_seed_changes_draw_order() -> None:

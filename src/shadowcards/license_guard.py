@@ -1,4 +1,4 @@
-"""Offline and online HMAC-SHA256 commercial license verification for bwi-shadow-dialectic-cards."""
+"""Offline and online HMAC-SHA256 commercial license verification for shadowcards."""
 from __future__ import annotations
 
 import hashlib
@@ -6,7 +6,7 @@ import hmac
 import os
 from typing import Any
 
-DEFAULT_HMAC_SECRET = "bwi-shadow-dialectic-cards-community-seed-secret"
+DEFAULT_HMAC_SECRET = "shadowcards-community-seed-secret"
 
 
 def issue_offline_token(org: str, tier: str = "pro", secret: str | None = None) -> str:

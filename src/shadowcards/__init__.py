@@ -1,4 +1,4 @@
-"""bwi-shadow-dialectic-cards: Shadow Twin, Dialectical Deck, Fluctuation, and Perspective Mirror."""
+"""shadowcards: Shadow Twin, Dialectical Deck, Fluctuation, and Perspective Mirror."""
 from __future__ import annotations
 
 from .engine import (
@@ -10,7 +10,7 @@ from .engine import (
 )
 from .license_guard import issue_offline_token, verify_license_token
 
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 
 __all__ = [
     "__version__",

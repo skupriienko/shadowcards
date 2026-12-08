@@ -6,8 +6,8 @@ import json
 
 import pytest
 
-from bwi_shadow_dialectic_cards.cli import main as cli_main
-from bwi_shadow_dialectic_cards.mcp_server import PROTOCOL_VERSION, run_stdio_server
+from shadowcards.cli import main as cli_main
+from shadowcards.mcp_server import PROTOCOL_VERSION, run_stdio_server
 
 
 def test_integration_cli_all_subcommands(capsys: pytest.CaptureFixture[str]) -> None:

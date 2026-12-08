@@ -1,4 +1,4 @@
-"""Fuzz and resilience tests for bwi-shadow-dialectic-cards."""
+"""Fuzz and resilience tests for shadowcards."""
 from __future__ import annotations
 
 import io
@@ -6,12 +6,12 @@ import json
 
 import pytest
 
-from bwi_shadow_dialectic_cards.engine import (
+from shadowcards.engine import (
     run_dialectical_collision,
     run_perspective_mirror,
     run_shadow_twin,
 )
-from bwi_shadow_dialectic_cards.mcp_server import MAX_STDIN_LINE_BYTES, run_stdio_server
+from shadowcards.mcp_server import MAX_STDIN_LINE_BYTES, run_stdio_server
 
 
 def test_fuzz_whitespace_inputs_rejected() -> None:

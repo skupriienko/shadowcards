@@ -1,4 +1,4 @@
-"""Immutable data models for bwi-shadow-dialectic-cards."""
+"""Immutable data models for shadowcards."""
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass

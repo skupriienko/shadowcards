@@ -1,10 +1,10 @@
-"""Property-based tests for bwi-shadow-dialectic-cards."""
+"""Property-based tests for shadowcards."""
 from __future__ import annotations
 
 from hypothesis import given, settings
 from hypothesis import strategies as st
 
-from bwi_shadow_dialectic_cards.engine import (
+from shadowcards.engine import (
     draw_fluctuations,
     run_perspective_mirror,
     run_shadow_twin,

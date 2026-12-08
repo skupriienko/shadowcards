@@ -3,9 +3,9 @@ requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "bwi-shadow-dialectic-cards"
-version = "1.0.0"
-description = "Zero-dependency BWI Card Decks engine: Shadow Twin adversarial assumption challenger, Dialectical Deck card-collision synthesizer, Fluctuation stochastic perturbation draw, and Perspective Mirror stakeholder role-inversion deck with CLI and MCP server."
+name = "shadowcards"
+version = "1.0.1"
+description = "Stress-test blind spots in proposals and specs using four deterministic card decks: Shadow Twin assumption challengers, Dialectical collisions, seeded Fluctuation draws, and Perspective Mirror role inversions."
 readme = "README.md"
 authors = [
     { name = "Serhii Kupriienko", email = "61395455+skupriienko@users.noreply.github.com" }
@@ -39,14 +39,14 @@ dev = [
 ]
 
 [project.scripts]
-bwi-shadow-dialectic-cards = "bwi_shadow_dialectic_cards.cli:main"
-bwi-shadow-dialectic-cards-mcp = "bwi_shadow_dialectic_cards.mcp_server:main"
+shadowcards = "shadowcards.cli:main"
+shadowcards-mcp = "shadowcards.mcp_server:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-bwi_shadow_dialectic_cards = ["py.typed"]
+shadowcards = ["py.typed"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -67,6 +67,10 @@ ignore_missing_imports = true
 
 [project.urls]
 Homepage = "https://skupriienko.github.io/"
-Repository = "https://github.com/skupriienko/bwi-shadow-dialectic-cards"
+Repository = "https://github.com/skupriienko/shadowcards"
 Interactive_Lab = "https://skupriienko.github.io/#ai-lab"
-Issues = "https://github.com/skupriienko/bwi-shadow-dialectic-cards/issues"
+Issues = "https://github.com/skupriienko/shadowcards/issues"
+
+[tool.mutmut]
+paths_to_mutate = ["src/shadowcards"]
+tests_dir = ["tests"]

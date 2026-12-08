@@ -1,6 +1,6 @@
 # Commercial License & Community Grant (`LICENSE-COMMERCIAL.md`)
 
-**Copyright (c) 2026 Serhii Kupriienko (`bwi-shadow-dialectic-cards`). All rights reserved.**
+**Copyright (c) 2026 Serhii Kupriienko (`shadowcards`). All rights reserved.**
 
 This repository operates under an **Open-Core Dual-Contour Model** combining an open-source core (**`Apache-2.0`**, [`LICENSE`](LICENSE)) with a commercial **Common Paper Software License Agreement (Version 1.0)** Cover Page (`$39.00/mo` Pro tier).
 
@@ -9,7 +9,7 @@ This repository operates under an **Open-Core Dual-Contour Model** combining an 
 ## 1. Permanently Open-Source Core (`Apache-2.0`)
 
 The following core components remain permanently free and open-source under the **Apache License 2.0** ([`LICENSE`](LICENSE)):
-- Local CLI commands (`bwi-shadow-dialectic-cards shadow-twin`, `dialectic`, `fluctuation`, `perspective`, `session`, `verify-license`)
+- Local CLI commands (`shadowcards shadow-twin`, `dialectic`, `fluctuation`, `perspective`, `session`, `verify-license`)
 - Zero-dependency Python 3.11+ BWI card-deck engines
 
 ---

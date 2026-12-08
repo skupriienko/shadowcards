@@ -1,15 +1,15 @@
-"""Unit tests for bwi-shadow-dialectic-cards engines and license guard."""
+"""Unit tests for shadowcards engines and license guard."""
 from __future__ import annotations
 
 import pytest
 
-from bwi_shadow_dialectic_cards.engine import (
+from shadowcards.engine import (
     draw_fluctuations,
     run_dialectical_collision,
     run_perspective_mirror,
     run_shadow_twin,
 )
-from bwi_shadow_dialectic_cards.license_guard import issue_offline_token, verify_license_token
+from shadowcards.license_guard import issue_offline_token, verify_license_token
 
 
 def test_shadow_twin_generates_challenges() -> None:

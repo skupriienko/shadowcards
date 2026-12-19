@@ -1,4 +1,5 @@
 """shadowcards: Shadow Twin, Dialectical Deck, Fluctuation, and Perspective Mirror."""
+
 from __future__ import annotations
 
 from .engine import (

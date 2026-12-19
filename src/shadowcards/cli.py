@@ -1,4 +1,5 @@
 """Zero-dependency CLI for shadowcards."""
+
 from __future__ import annotations
 
 import argparse
@@ -23,7 +24,9 @@ def build_parser() -> argparse.ArgumentParser:
     )
     sub = parser.add_subparsers(dest="command", required=True)
 
-    p_shadow = sub.add_parser("shadow-twin", help="Run adversarial Jungian shadow-assumption challenger.")
+    p_shadow = sub.add_parser(
+        "shadow-twin", help="Run adversarial Jungian shadow-assumption challenger."
+    )
     p_shadow.add_argument("--thesis", required=True, help="Core thesis or plan to challenge.")
     p_shadow.add_argument("--count", type=int, default=3, help="Number of shadow cards (1-5).")
 
@@ -35,11 +38,17 @@ def build_parser() -> argparse.ArgumentParser:
     p_fluc.add_argument("--prompt", required=True, help="Target problem or design prompt.")
     p_fluc.add_argument("--seed", type=int, default=42, help="Deterministic RNG seed.")
     p_fluc.add_argument("--count", type=int, default=3, help="Number of cards to draw.")
-    p_fluc.add_argument("--temperature", type=float, default=0.7, help="Perturbation temperature (0.0-2.0).")
+    p_fluc.add_argument(
+        "--temperature", type=float, default=0.7, help="Perturbation temperature (0.0-2.0)."
+    )
 
-    p_persp = sub.add_parser("perspective", help="Run #13 Perspective Mirror stakeholder role-inversion.")
+    p_persp = sub.add_parser(
+        "perspective", help="Run #13 Perspective Mirror stakeholder role-inversion."
+    )
     p_persp.add_argument("--proposal", required=True, help="Proposal to inspect.")
-    p_persp.add_argument("--roles", default="customer,oncall,security,maintainer", help="Comma-separated roles.")
+    p_persp.add_argument(
+        "--roles", default="customer,oncall,security,maintainer", help="Comma-separated roles."
+    )
 
     p_sess = sub.add_parser("session", help="Run full 4-deck card session.")
     p_sess.add_argument("--thesis", required=True, help="Core thesis or proposal.")
@@ -47,7 +56,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_sess.add_argument("--seed", type=int, default=42, help="Deterministic RNG seed.")
     p_sess.add_argument("--roles", default=None, help="Optional comma-separated roles.")
 
-    p_lic = sub.add_parser("verify-license", help="Verify Community Seed or commercial license token.")
+    p_lic = sub.add_parser(
+        "verify-license", help="Verify Community Seed or commercial license token."
+    )
     p_lic.add_argument("--token", default=None, help="Commercial license token.")
 
     return parser

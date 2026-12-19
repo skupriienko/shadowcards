@@ -1,4 +1,5 @@
 """Core BWI Card Decks engines: Shadow Twin, Dialectical Deck, Fluctuation, Perspective Mirror."""
+
 from __future__ import annotations
 
 import hashlib
@@ -46,14 +47,23 @@ SHADOW_ARCHETYPES: tuple[tuple[str, str, str, str], ...] = (
 )
 
 FLUCTUATION_OPERATORS: tuple[tuple[str, str], ...] = (
-    ("INVERT_CONSTRAINT", "Treat the tightest resource limit on '{prompt}' as a hard 10x advantage."),
-    ("REMOVE_MIDDLEMAN", "Delete the central coordinator from '{prompt}' and observe what still works."),
+    (
+        "INVERT_CONSTRAINT",
+        "Treat the tightest resource limit on '{prompt}' as a hard 10x advantage.",
+    ),
+    (
+        "REMOVE_MIDDLEMAN",
+        "Delete the central coordinator from '{prompt}' and observe what still works.",
+    ),
     ("TIME_COMPRESS", "Force '{prompt}' to deliver verifiable value in 10% of the planned window."),
     ("ZERO_TRUST_BOUNDARY", "Assume every input to '{prompt}' is adversarial or corrupted."),
     ("ANALOGY_BIOLOGY", "Model '{prompt}' after cellular apoptosis: self-prune unused paths."),
     ("COST_ASYMMETRY", "Shift 90% of the cost of '{prompt}' from runtime to compile/review time."),
     ("RADICAL_TRANSPARENCY", "Expose the internal state of '{prompt}' as a public audit log."),
-    ("MINIMAL_VIABLE_DELETE", "What happens if you delete half of '{prompt}' instead of adding features?"),
+    (
+        "MINIMAL_VIABLE_DELETE",
+        "What happens if you delete half of '{prompt}' instead of adding features?",
+    ),
 )
 
 ROLE_INVERSION_TEMPLATES: dict[str, tuple[str, str, str]] = {
@@ -102,7 +112,9 @@ def run_shadow_twin(thesis: str, count: int = 3) -> dict[str, Any]:
     start_idx = digest[0] % len(SHADOW_ARCHETYPES)
     challenges: list[ShadowChallenge] = []
     for offset in range(count):
-        arch, assumption, prompt_tpl, mode = SHADOW_ARCHETYPES[(start_idx + offset) % len(SHADOW_ARCHETYPES)]
+        arch, assumption, prompt_tpl, mode = SHADOW_ARCHETYPES[
+            (start_idx + offset) % len(SHADOW_ARCHETYPES)
+        ]
         severity = "HIGH" if offset == 0 else ("MEDIUM" if offset == 1 else "LOW")
         challenges.append(
             ShadowChallenge(
@@ -191,12 +203,16 @@ def run_perspective_mirror(proposal: str, roles: list[str] | None = None) -> dic
     if not clean:
         raise ValueError("proposal must not be empty")
 
-    target_roles = [r.strip().lower() for r in roles if r.strip()] if roles else [
-        "customer",
-        "oncall",
-        "security",
-        "maintainer",
-    ]
+    target_roles = (
+        [r.strip().lower() for r in roles if r.strip()]
+        if roles
+        else [
+            "customer",
+            "oncall",
+            "security",
+            "maintainer",
+        ]
+    )
     lenses: list[PerspectiveLens] = []
     for role in target_roles:
         if role in ROLE_INVERSION_TEMPLATES:
@@ -233,7 +249,11 @@ def run_full_card_session(
 ) -> dict[str, Any]:
     """Run all four BWI card decks in a single structured session."""
     shadow = run_shadow_twin(thesis, count=3)
-    anti = antithesis.strip() if antithesis and antithesis.strip() else shadow["challenges"][0]["inversion_prompt"]
+    anti = (
+        antithesis.strip()
+        if antithesis and antithesis.strip()
+        else shadow["challenges"][0]["inversion_prompt"]
+    )
     dialectic = run_dialectical_collision(thesis, anti)
     fluctuations = draw_fluctuations(thesis, seed=seed, count=3)
     mirror = run_perspective_mirror(thesis, roles=roles)

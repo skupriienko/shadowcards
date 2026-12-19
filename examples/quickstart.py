@@ -1,4 +1,5 @@
 """Quickstart example for shadowcards."""
+
 from shadowcards import (
     draw_fluctuations,
     run_dialectical_collision,

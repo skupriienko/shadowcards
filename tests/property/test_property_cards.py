@@ -1,4 +1,5 @@
 """Property-based tests for shadowcards."""
+
 from __future__ import annotations
 
 from hypothesis import given, settings
@@ -30,7 +31,13 @@ def test_property_fluctuation_unique_cards(seed: int, count: int) -> None:
 
 
 @settings(max_examples=15, deadline=None)
-@given(roles=st.lists(st.text(alphabet="abcdefghijklmnopqrstuvwxyz", min_size=2, max_size=10), min_size=1, max_size=6))
+@given(
+    roles=st.lists(
+        st.text(alphabet="abcdefghijklmnopqrstuvwxyz", min_size=2, max_size=10),
+        min_size=1,
+        max_size=6,
+    )
+)
 def test_property_perspective_mirror_preserves_role_count(roles: list[str]) -> None:
     res = run_perspective_mirror("Refactor core", roles=roles)
     assert res["role_count"] == len(roles)

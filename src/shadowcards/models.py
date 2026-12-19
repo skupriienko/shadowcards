@@ -1,4 +1,5 @@
 """Immutable data models for shadowcards."""
+
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass

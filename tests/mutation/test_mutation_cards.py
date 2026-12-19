@@ -1,4 +1,5 @@
 """Mutation sensitivity tests for shadowcards."""
+
 from __future__ import annotations
 
 import pytest

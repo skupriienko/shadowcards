@@ -1,4 +1,5 @@
 """Unit tests for shadowcards engines and license guard."""
+
 from __future__ import annotations
 
 import pytest

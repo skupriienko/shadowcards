@@ -14,7 +14,7 @@ def issue_offline_token(org: str, tier: str = "pro", secret: str | None = None) 
     """Issue a deterministic ``sdc_offline_<org>_<tier>_<sig>`` token."""
     clean_org = org.strip().replace("_", "-") or "org"
     clean_tier = tier.strip().replace("_", "-") or "pro"
-    key = (secret or os.environ.get("BWI_CARDS_LICENSE_SECRET") or DEFAULT_HMAC_SECRET).encode()
+    key = (secret or os.environ.get("SHADOWCARDS_LICENSE_SECRET") or DEFAULT_HMAC_SECRET).encode()
     msg = f"{clean_org}:{clean_tier}".encode()
     sig = hmac.new(key, msg, hashlib.sha256).hexdigest()[:24]
     return f"sdc_offline_{clean_org}_{clean_tier}_{sig}"
@@ -22,8 +22,8 @@ def issue_offline_token(org: str, tier: str = "pro", secret: str | None = None) 
 
 def verify_license_token(token: str | None, secret: str | None = None) -> dict[str, Any]:
     """Verify commercial token or return Community Seed status when enforcement is off."""
-    enforce = os.environ.get("BWI_CARDS_ENFORCE_LICENSE", "0").strip() == "1"
-    tok = (token or os.environ.get("BWI_CARDS_LICENSE_TOKEN") or "").strip()
+    enforce = os.environ.get("SHADOWCARDS_ENFORCE_LICENSE", "0").strip() == "1"
+    tok = (token or os.environ.get("SHADOWCARDS_LICENSE_TOKEN") or "").strip()
     if not tok:
         return {
             "valid": not enforce,

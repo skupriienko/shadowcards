@@ -20,7 +20,7 @@ from .license_guard import verify_license_token
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="shadowcards",
-        description="BWI Card Decks: Shadow Twin, Dialectical Deck, Fluctuation, and Perspective Mirror.",
+        description="Synthesis Card Decks: Shadow Twin, Dialectical Deck, Fluctuation, and Perspective Mirror.",
     )
     sub = parser.add_subparsers(dest="command", required=True)
 

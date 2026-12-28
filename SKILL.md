@@ -1,11 +1,11 @@
 ---
 name: shadowcards
-description: BWI Card Decks engine for Shadow Twin assumption challenging, Dialectical Deck card-collision synthesis, Fluctuation stochastic perturbation, and Perspective Mirror role inversion.
+description: Synthesis Card Decks engine for Shadow Twin assumption challenging, Dialectical Deck card-collision synthesis, Fluctuation stochastic perturbation, and Perspective Mirror role inversion.
 ---
 
 # shadowcards
 
-Use this skill to stress-test plans, architectures, and decisions using four deterministic BWI card-deck engines.
+Use this skill to stress-test plans, architectures, and decisions using four deterministic Synthesis Card Decks engines.
 
 ## Capabilities
 

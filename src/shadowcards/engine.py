@@ -1,4 +1,4 @@
-"""Core BWI Card Decks engines: Shadow Twin, Dialectical Deck, Fluctuation, Perspective Mirror."""
+"""Core Synthesis Card Decks engines: Shadow Twin, Dialectical Deck, Fluctuation, Perspective Mirror."""
 
 from __future__ import annotations
 
@@ -247,7 +247,7 @@ def run_full_card_session(
     seed: int = 42,
     roles: list[str] | None = None,
 ) -> dict[str, Any]:
-    """Run all four BWI card decks in a single structured session."""
+    """Run all four Synthesis Card Decks in a single structured session."""
     shadow = run_shadow_twin(thesis, count=3)
     anti = (
         antithesis.strip()

@@ -64,7 +64,7 @@ TOOLS: list[dict[str, Any]] = [
     },
     {
         "name": "sdc_full_session",
-        "description": "Run all four BWI card decks in one combined session.",
+        "description": "Run all four Synthesis Card Decks in one combined session.",
         "inputSchema": {
             "type": "object",
             "required": ["thesis"],

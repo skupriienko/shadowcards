@@ -10,7 +10,7 @@ This repository operates under an **Open-Core Dual-Contour Model** combining an 
 
 The following core components remain permanently free and open-source under the **Apache License 2.0** ([`LICENSE`](LICENSE)):
 - Local CLI commands (`shadowcards shadow-twin`, `dialectic`, `fluctuation`, `perspective`, `session`, `verify-license`)
-- Zero-dependency Python 3.11+ BWI card-deck engines
+- Zero-dependency Python 3.11+ Synthesis Card Decks engines
 
 ---
 
@@ -19,7 +19,7 @@ The following core components remain permanently free and open-source under the 
 For all commercial, enterprise, and automated CI/CD or team facilitation Control Plane usage outside Section 1, this document serves as the **Cover Page** incorporating by reference the **Common Paper Software License Agreement Standard Terms Version 1.0** (`https://commonpaper.com/standards/software-license-agreement/1.0/`).
 
 ### 2.1 Community Seed Grant (`$0/mo`, `< 200` Employees — Free)
-Licensor grants a **no-cost Community Seed License** for self-hosted internal use (`BWI_CARDS_ENFORCE_LICENSE=0`) exclusively to:
+Licensor grants a **no-cost Community Seed License** for self-hosted internal use (`SHADOWCARDS_ENFORCE_LICENSE=0`) exclusively to:
 1. Individual researchers, open-source maintainers, and non-profit academic users; OR
 2. Commercial organizations employing **strictly fewer than 200 employees** (`< 200`) AND generating **less than $10M USD** in annual gross revenue for internal decision-review workshops only.
 

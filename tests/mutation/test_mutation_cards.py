@@ -24,8 +24,8 @@ def test_mutation_boundary_counts_raise() -> None:
 
 
 def test_mutation_license_enforcement(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setenv("BWI_CARDS_ENFORCE_LICENSE", "1")
-    monkeypatch.delenv("BWI_CARDS_LICENSE_TOKEN", raising=False)
+    monkeypatch.setenv("SHADOWCARDS_ENFORCE_LICENSE", "1")
+    monkeypatch.delenv("SHADOWCARDS_LICENSE_TOKEN", raising=False)
     res = verify_license_token(None)
     assert res["valid"] is False
     assert res["tier"] == "unlicensed"

@@ -42,8 +42,8 @@ def test_perspective_mirror_known_and_custom_roles() -> None:
 
 
 def test_license_guard_tokens(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.delenv("BWI_CARDS_ENFORCE_LICENSE", raising=False)
-    monkeypatch.delenv("BWI_CARDS_LICENSE_TOKEN", raising=False)
+    monkeypatch.delenv("SHADOWCARDS_ENFORCE_LICENSE", raising=False)
+    monkeypatch.delenv("SHADOWCARDS_LICENSE_TOKEN", raising=False)
     assert verify_license_token(None)["tier"] == "community_seed"
 
     tok = issue_offline_token("acme", "pro", secret="sec")

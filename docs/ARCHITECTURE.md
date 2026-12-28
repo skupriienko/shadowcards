@@ -1,90 +1,113 @@
-# `shadowcards` Architecture
+# Architecture: `shadowcards` (v1.0.2)
 
-## Overview
+`shadowcards` stress-tests blind spots in proposals and technical specifications using **four deterministic card decks**: **Shadow Twin** assumption challengers, **Dialectical** collisions, **seeded Fluctuation** draws, and **Perspective Mirror** role inversions. It runs strictly offline in zero-dependency Python (`>=3.11`) with CLI (`shadowcards`) and Stdio MCP (`shadowcards-mcp`) entrypoints.
 
-`shadowcards` is a deterministic, local-first engineering tool designed to run offline with zero mandatory runtime dependencies. It separates its public CLI / Python SDK / stdio MCP interface from pure evaluation logic so outputs remain reproducible in CI/CD pipelines, interactive agent harnesses, and air-gapped environments.
-
-## System Context & Dual-Plane Pipeline
+## System Pipeline (ASCII Architecture)
 
 ```text
-  Caller (CLI | Python SDK | Stdio MCP JSON-RPC 2.0)
-                          |
-                          v
-  +--------------------------------------------------+
-  |               Input Validation Layer              |
-  |  (schema checks, bounds, safe path confinement)   |
-  +-------------------------+------------------------+
-                            |
-                            v
-  +--------------------------------------------------+
-  |              Deterministic Core Engine            |
-  |   (pure functions, repeatable scoring / gating)   |
-  +-------------------------+------------------------+
-                            |
-            +---------------+---------------+
-            v                               v
-   [Structured JSON / Exit Code]   [Human Markdown Report]
++-----------------------------------------------------------------------+
+|  Entrypoints: CLI (`shadowcards`) | MCP (`shadowcards-mcp`) | SDK     |
++-----------------------------------------------------------------------+
+                                   |
+                                   v
++-----------------------------------------------------------------------+
+|  Plane 1: Proposal Input & Seeded RNG Normalization                   |
+|  - Accepts proposal/spec text and explicit deterministic integer seed |
+|  - Zero runtime dependencies (`dependencies = []`, stdlib only)       |
++-----------------------------------------------------------------------+
+                                   |
+                                   v
++-----------------------------------------------------------------------+
+|  Plane 2: Four Deterministic Card Decks (`src/shadowcards/`)          |
+|    1. Shadow Twin        -> assumption challengers                    |
+|    2. Dialectical        -> thesis/antithesis collisions              |
+|    3. Seeded Fluctuation -> reproducible lateral-thinking draws       |
+|    4. Perspective Mirror -> adversarial role inversions               |
++-----------------------------------------------------------------------+
+                                   |
+                                   v
++-----------------------------------------------------------------------+
+|  Plane 3: Auditable Challenge Matrix (Deterministic JSON / CLI)       |
+|  - Reproducible blind-spot report for RFCs, PRs, and pre-mortems      |
++-----------------------------------------------------------------------+
 ```
 
-## Module Responsibilities
+## Module Layout & Real Symbols
 
-| Layer | Responsibility | Invariant |
+| Module Path | Responsibility | Key Symbols / Contracts |
 | :--- | :--- | :--- |
-| CLI Entrypoint | Argument parsing, exit codes, `--json` output | Deterministic exit `0` (pass) / non-zero (fail) |
-| Python Public API | Typed immutable inputs & structured result objects | Pure functions with no hidden network calls |
-| Core Engine | Domain-specific analysis, gating, or scoring | Reproducible results for identical inputs |
-| MCP Server (where enabled) | Bounded stdio JSON-RPC 2.0 tool exposure | `shell=False`, no ambient remote egress |
+| `src/shadowcards/cli.py` | CLI entrypoint (`shadowcards`) | `main()` — runs 4 deterministic stress-test decks |
+| `src/shadowcards/mcp_server.py` | Stdio MCP server (`shadowcards-mcp`) | `main()` — JSON-RPC 2.0 local agent tool interface |
+| `src/shadowcards/py.typed` | PEP 561 typing marker | Full `mypy --strict` coverage (`python_version = "3.11"`) |
+| `LICENSE-COMMERCIAL.md` | Commercial licensing terms | Dual Apache-2.0 / commercial boundary |
 
-## Design Invariants
+## Core Correctness Invariants
 
-1. **Zero-Egress Default:** All checks run locally without uploading user payloads to external SaaS APIs.
-2. **Fail-Closed Validation:** Malformed or incomplete inputs emit explicit diagnostic messages and non-zero exit codes rather than silent passes.
-3. **Deterministic Serialization:** JSON outputs are stable and diff-friendly for automated regression suites.
-4. **Minimal Dependency Surface:** Relying on the standard library eliminates transitive supply-chain churn and keeps cold-start latency negligible.
-5. **Clear Scope Boundaries:** Non-goals and alternatives are documented explicitly in `README.md` under `When NOT to Use`.
+1. **Seeded Reproducibility:** Given the same proposal text and integer seed, Fluctuation draws and deck outputs are 100% reproducible across runs and platforms.
+2. **Four Distinct Lenses:** Separates assumption challenging (*Shadow Twin*), thesis-antithesis (*Dialectical*), lateral disruption (*Fluctuation*), and adversarial inversion (*Perspective Mirror*).
+3. **Zero Runtime Dependencies:** `dependencies = []` in `pyproject.toml`; pure Python `>=3.11` stdlib.
+4. **Zero-Egress Privacy:** Confidential specs and product proposals never leave local disk.
+5. **Property & Mutation Hardened:** Tested with `hypothesis>=6.100.0`, `pytest -W error`, and `mutmut` targeting `src/shadowcards`.
+6. **Strict Typing & Lint:** `mypy --strict` (`python_version = "3.11"`) and `ruff` (`line-length = 100`).
 
-## Data Flow & Error Handling
+## End-to-End Execution Flow
 
-1. **Ingest:** Accept structured CLI flags, file paths, or JSON payloads from caller or MCP client.
-2. **Validate:** Reject invalid types, out-of-range thresholds, or unsafe paths before running domain logic.
-3. **Evaluate:** Execute deterministic rules/heuristics and record per-check pass/fail evidence.
-4. **Emit:** Return structured JSON for automation or concise Markdown/text for human review.
+1. **Ingest:** Receive proposal/spec text and optional deterministic seed via `shadowcards` CLI or `shadowcards-mcp`.
+2. **Shadow Twin Pass:** Surface implicit assumptions paired with inversion challenges.
+3. **Dialectical Collision:** Pair opposing framing forces to expose hidden trade-offs.
+4. **Seeded Fluctuation Draw:** Sample lateral-thinking prompts reproducibly using the supplied seed.
+5. **Perspective Mirror:** Invert stakeholder/adversary roles to uncover blind spots.
+6. **Emit Report:** Output structured deterministic JSON or Markdown checklist for pre-mortem reviews.
 
-## AIAG-VDA Style FMEA Table
+## Typing, Quality & Verification Gates
 
-| Failure Mode | Potential Effect | Severity | Cause | Occurrence | Detection | Mitigation |
-| :--- | :--- | :---: | :--- | :---: | :--- | :--- |
-| Malformed input payload | Runtime crash or ambiguous result | 6 | Unvalidated user/agent JSON | 4 | Input schema guard | Fail closed with actionable error message |
-| Nondeterministic output | Flaky CI/CD gates | 7 | Unsorted sets or clock/random drift | 3 | Snapshot/repeatability tests | Sort keys/outputs; avoid hidden randomness |
-| Over-scoped automation | Unwanted side effects on repo | 8 | Missing dry-run / read-only boundary | 2 | Automated test suite | Keep core pure and side-effect free |
-| Silent false negative | Defect escapes pre-flight gate | 8 | Weak threshold or skipped rule | 3 | Negative-case unit tests | Assert explicit failure cases in tests |
-| External dependency outage | Tool unusable offline | 5 | Network-bound library calls | 2 | Offline execution check | Zero runtime network dependencies |
+- **Type Checking:** `mypy --strict` (`python_version = "3.11"`, `warn_return_any = true`, `warn_unused_configs = true`).
+- **Linting & Style:** `ruff` (`line-length = 100`, `target-version = "py311"`).
+- **Testing Matrix:** `pytest -W error` across `tests/test_*.py` plus `hypothesis>=6.100.0` and `mutmut`.
+- **Compatibility:** POSIX Linux & macOS, Python 3.11, 3.12, and 3.13. Apache-2.0 + `LICENSE-COMMERCIAL.md` + `NOTICE`.
 
-## Verification & Quality Gates
+## Performance & Resource Profile
 
-- Unit and integration tests executed locally via `pytest`.
-- Static linting and formatting checks via `ruff check .` / `ruff format --check .`.
-- Strict documentation and contract checks verified via CI drift gates.
-- End-to-end CLI smoke test confirming deterministic exit codes and clean JSON output.
+| Deck Operation | Complexity | Memory Profile | Network Egress |
+| :--- | :---: | :---: | :---: |
+| Shadow Twin challenge | `O(n)` input + fixed deck | Constant / bounded | None (0 bytes) |
+| Dialectical collision | `O(d)` deck size | Constant | None (0 bytes) |
+| Seeded Fluctuation draw | `O(k)` drawn cards | Constant | None (0 bytes) |
+| Perspective Mirror | `O(r)` roles | Constant | None (0 bytes) |
 
-## Operational Notes
+## AIAG-VDA FMEA (Failure Modes & Effects Analysis)
 
-- Intended for local developer workstations, CI/CD runners, and stdio MCP agent clients.
-- Requires no background daemon, external database, or cloud account to execute core workflows.
-- When scaling to multi-tenant distributed telemetry or live production traffic switching, pair `shadowcards` with dedicated infrastructure services rather than stretching a local-first gate.
+| # | Failure Mode | Effect | S | O | D | RPN | Mitigation |
+| :---: | :--- | :--- | :---: | :---: | :---: | :---: | :--- |
+| 1 | Unseeded randomness in Fluctuation deck | Non-reproducible CI review | 7 | 3 | 2 | 42 | Explicit seed parameter with determinism test |
+| 2 | Empty proposal text passed | Generic/useless challenge | 5 | 3 | 2 | 30 | Precondition check on input text |
+| 3 | Duplicate card drawn in single hand | Reduced lens diversity | 4 | 3 | 2 | 24 | Draw-without-replacement semantics |
+| 4 | Spec treated as prose when JSON expected | Parse failure in MCP | 5 | 3 | 2 | 30 | Strict JSON-RPC 2.0 input boundary |
+| 5 | Over-reliance on cards without human judgment | Superficial pre-mortem | 6 | 3 | 3 | 54 | Documented as structured prompt aid, not oracle |
+| 6 | Non-UTF-8 input file | Decode crash | 4 | 3 | 2 | 24 | Clean UTF-8 error handling |
+| 7 | Mutation regression in deck selection | Silent duplicate/skip bug | 6 | 2 | 2 | 24 | `mutmut` targeting `src/shadowcards` |
 
-## Security & Threat Model
+## Security & Operational Boundaries
 
-- **Path Confinement:** File inputs are validated against explicit caller-supplied paths without shell interpolation.
-- **No Ambient Network Calls:** Core evaluation executes offline with zero outbound telemetry or hidden API requests.
-- **Bounded Resource Usage:** Deterministic single-pass algorithms prevent unbounded memory or CPU spikes.
-- **Safe Subprocess Handling:** Where optional workers exist, invocations use `shell=False` and structured JSON-over-stdio.
+- **Air-Gapped Ready:** Zero external LLM APIs, cloud services, or telemetry.
+- **No Spec Retention:** Stateless execution leaving zero background artifacts.
+- **Non-Goals:** `shadowcards` is not a formal SMT/model checker or an automated security penetration-testing suite.
 
-## Compatibility & Runtime Matrix
+## Interactive Showcase & Packaging
+- Live browser lab showcase: `https://skupriienko.github.io/#ai-lab`
+- Console scripts: `shadowcards` and `shadowcards-mcp`.
+- Build backend: `setuptools>=75.0.0`, Apache-2.0 + `NOTICE` + `LICENSE-COMMERCIAL.md`.
 
-| Environment | Support | Notes |
-| :--- | :--- | :--- |
-| Python 3.10+ / 3.11+ | Primary | Standard library only for core execution |
-| Linux / macOS / Windows | Supported | Pure Python CLI and stdio MCP protocol |
-| CI/CD (GitHub Actions / GitLab) | Supported | Deterministic exit codes and `--json` output |
-| Air-gapped / Offline | Supported | Zero runtime network dependencies |
+## Four-Deck Stress-Test Summary
+- **Shadow Twin:** Targets hidden assumptions and unstated prerequisites.
+- **Dialectical:** Collides competing objectives to force explicit trade-offs.
+- **Fluctuation:** Injects seeded lateral disruption to break cognitive fixation.
+- **Perspective Mirror:** Inverts viewpoint (adversary, maintainer, newcomer, regulator).
+- **Deterministic Seeds:** Enables exact replay in RFC/PR audit threads.
+- **Zero Egress:** Safe for proprietary specs and unpublished designs.
+
+## Determinism & Packaging Notes
+- Identical input text + integer seed produce identical card draws across runs.
+- Built with `setuptools>=75.0.0`, Apache-2.0 licensed (`NOTICE` + `LICENSE-COMMERCIAL.md`).
+- Zero external runtime dependencies (`dependencies = []`).
+- Full `mypy --strict` coverage via `src/shadowcards/py.typed`.

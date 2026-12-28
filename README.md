@@ -99,13 +99,13 @@ pytest -q
 ## Competitive Comparison Matrix
 
 
-| Capability | Ad-Hoc Scripts / Prompts | General Agent Frameworks | `shadowcards` |
-| :--- | :--- | :--- | :--- |
-| Deterministic Offline Execution | Inconsistent | Often non-deterministic | Yes (local-first, repeatable) |
-| Runtime Dependencies | Varies | Heavy SDK / LLM stacks | Zero external runtime deps |
-| CI/CD Exit-Code Gate | Manual | Custom glue required | Built-in CLI + JSON output |
-| Stdio MCP Integration | None | Adapter required | Native stdio JSON-RPC |
-| Auditability & Spec Traceability | Low | Opaque | Explicit rules & FMEA docs |
+| Capability | `shadowcards` | `Oblique Strategies` Ports | `oblique-for-programmers` | Human Pre-Mortem |
+| :--- | :---: | :---: | :---: | :---: |
+| Deterministic Seeded Replay | Yes | Rare | No | No |
+| 4 Distinct Stress-Test Decks | Built-in | 1 deck | 1 list | Manual |
+| Zero-Egress Offline | Yes | Yes | Yes | Yes |
+| Stdio MCP Integration | Native | Some (`oblique`) | No | No |
+| Runtime Dependencies | `dependencies = []` | Varies | Static list | Human time |
 
 
 ## When NOT to Use

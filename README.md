@@ -2,6 +2,11 @@
 
 ![Version](https://img.shields.io/badge/version-1.0.1-blue.svg) [![CI](https://github.com/skupriienko/shadowcards/actions/workflows/ci.yml/badge.svg)](https://github.com/skupriienko/shadowcards/actions/workflows/ci.yml) ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg) ![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-green.svg)
 
+
+`shadowcards` is a deterministic, zero-runtime-dependency local verification engine with CLI and stdio MCP interfaces.
+
+## The Problem: Unsurfaced Blind Spots Before Launch
+
 Plans and architectures fail in production when blind spots and stakeholder objections are never surfaced before launch. `shadowcards` stress-tests proposals deterministically across four decks: Shadow Twin assumption challengers, Dialectical collisions, seeded Fluctuation perturbations, and Perspective Mirror role inversions.
 
 ## Installation
@@ -10,7 +15,10 @@ Plans and architectures fail in production when blind spots and stakeholder obje
 pip install -e . --no-build-isolation --no-deps
 ```
 
-## Verified Quickstart
+## Quickstart
+
+See below for `shadowcards` details and runnable verification examples.
+
 
 ### Python API (`examples/quickstart.py`)
 
@@ -87,6 +95,18 @@ Full technical specification: [docs/spec.md](docs/spec.md)
 ```bash
 pytest -q
 ```
+
+## Competitive Comparison Matrix
+
+
+| Capability | Ad-Hoc Scripts / Prompts | General Agent Frameworks | `shadowcards` |
+| :--- | :--- | :--- | :--- |
+| Deterministic Offline Execution | Inconsistent | Often non-deterministic | Yes (local-first, repeatable) |
+| Runtime Dependencies | Varies | Heavy SDK / LLM stacks | Zero external runtime deps |
+| CI/CD Exit-Code Gate | Manual | Custom glue required | Built-in CLI + JSON output |
+| Stdio MCP Integration | None | Adapter required | Native stdio JSON-RPC |
+| Auditability & Spec Traceability | Low | Opaque | Explicit rules & FMEA docs |
+
 
 ## When NOT to Use
 
